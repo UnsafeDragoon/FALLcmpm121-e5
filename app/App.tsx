@@ -62,6 +62,13 @@ export function App({ session }: { session: Session }) {
         >
           Restart
         </button>
+        <button
+          type="button"
+          onClick={() => session.dispatch({ kind: "undo" })}
+          disabled={!state.past.length}
+        >
+          Undo
+        </button>
         <ControlsPicker current={controller} onChoose={setController} />
       </aside>
     </main>
